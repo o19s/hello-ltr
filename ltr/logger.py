@@ -6,16 +6,15 @@ Log levels can be configured via environment variables or programmatically.
 
 import logging
 import os
-from typing import Optional, Union
 
 # Default log level
 _DEFAULT_LOG_LEVEL = os.environ.get("LTR_LOG_LEVEL", "INFO").upper()
 
 # Logger instance for the ltr package
-_logger: Optional[logging.Logger] = None
+_logger: logging.Logger | None = None
 
 
-def get_logger(name: Optional[str] = None) -> logging.Logger:
+def get_logger(name: str | None = None) -> logging.Logger:
     """Get or create a logger for the ltr package.
 
     Args:
@@ -63,7 +62,7 @@ def get_logger(name: Optional[str] = None) -> logging.Logger:
     return logger
 
 
-def set_log_level(level: Union[str, int]) -> None:
+def set_log_level(level: str | int) -> None:
     """Set the log level for all ltr loggers.
 
     Args:

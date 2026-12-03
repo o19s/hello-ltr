@@ -2,7 +2,7 @@
 name = "hello-ltr"
 version = "0.1.0"
 description = "Learning to Rank tutorial and examples"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     "setuptools>=65.0.0",
     "appnope>=0.1.4",  # Updated from 0.1.2 - safe patch update
@@ -132,7 +132,7 @@ exclude_lines = [
 # See https://docs.astral.sh/ruff/configuration/
 
 # Target Python version
-target-version = "py39"
+target-version = "py310"
 
 # Line length (matches formatter)
 # Reduced from 100 to preserve multi-line formatting for readability
@@ -245,7 +245,7 @@ reportIncompatibleVariableOverride = true
 reportArgumentType = true
 reportCallIssue = true
 reportAttributeAccessIssue = true
-pythonVersion = "3.9"
+pythonVersion = "3.10"
 typeCheckingMode = "standard"
 useLibraryCodeForTypes = true
 

@@ -9,7 +9,6 @@ Consolidated from test_config.py and nb_test_config.py to reduce configuration f
 """
 
 import os
-from typing import Optional
 
 import nbformat
 
@@ -185,7 +184,7 @@ class NotebookTestConfig:
             raise NotADirectoryError(f"Path is not a directory: {path}")
 
         self.notebooks: list[str] = []
-        self.setup: Optional[str] = None
+        self.setup: str | None = None
 
         try:
             for nb_path in os.listdir(path):

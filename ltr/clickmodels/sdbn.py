@@ -44,7 +44,7 @@ def reverse_enumerate(lst: list[Doc]) -> Iterator[tuple[int, Doc]]:
     Yields:
         tuple: (index, value) tuples where index counts down from len(lst)-1 to 0.
     """
-    return zip(range(len(lst) - 1, -1, -1), reversed(lst))
+    return zip(range(len(lst) - 1, -1, -1), reversed(lst), strict=False)
 
 
 def sdbn(sessions: list[Session]) -> Model:

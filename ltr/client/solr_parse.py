@@ -21,7 +21,7 @@ def every_other_zipped(lst: list[Any]) -> zip:
     Returns:
         zip: Iterator of tuples pairing elements (0,1), (2,3), (4,5), etc.
     """
-    return zip(lst[0::2], lst[1::2])
+    return zip(lst[0::2], lst[1::2], strict=False)
 
 
 def dictify(nl_tups: list[tuple[Any, Any]]) -> dict[Any, Any] | list[tuple[Any, Any]]:
