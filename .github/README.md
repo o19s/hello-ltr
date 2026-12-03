@@ -16,7 +16,7 @@ All workflows can be manually triggered via `workflow_dispatch` in the GitHub Ac
 - Manual trigger (`workflow_dispatch`)
 
 **What it does:**
-- Runs on Ubuntu latest with Python 3.9
+- Runs on Ubuntu latest with Python 3.10
 - Uses `uv` for dependency management
 - Sets up Docker service for container-based tests
 - Runs unit tests (`tests/unit/`) with coverage
@@ -40,7 +40,7 @@ All workflows can be manually triggered via `workflow_dispatch` in the GitHub Ac
 - Manual trigger (`workflow_dispatch`)
 
 **What it does:**
-- Runs on Ubuntu latest with Python 3.9
+- Runs on Ubuntu latest with Python 3.10
 - Uses `uv` for dependency management
 - Runs Pyright type checking on all Python code
 - Tracks and reports build time
@@ -55,7 +55,7 @@ All workflows can be manually triggered via `workflow_dispatch` in the GitHub Ac
 - Manual trigger (`workflow_dispatch`)
 
 **What it does:**
-- Runs on Ubuntu latest with Python 3.9
+- Runs on Ubuntu latest with Python 3.10
 - Uses `uv` for dependency management
 - Runs full Ruff linting checks (all rules, including PEP 8 naming conventions)
 - Checks Ruff formatting on Python code and notebooks
@@ -75,7 +75,7 @@ All workflows can be manually triggered via `workflow_dispatch` in the GitHub Ac
 - Scheduled: Weekly on Mondays at 09:00 UTC
 
 **What it does:**
-- Runs on Ubuntu latest with Python 3.9
+- Runs on Ubuntu latest with Python 3.10
 - Uses `uv` for dependency management
 - Runs Bandit security scan on Python code
 - Runs pip-audit to check for vulnerable dependencies

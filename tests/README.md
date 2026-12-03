@@ -67,7 +67,7 @@ This section covers how to set up your environment to run the test suite.
 ### Prerequisites
 
 **Required Software:**
-- **Python 3.9+** - Check with `python3 --version`
+- **Python 3.10+** - Check with `python3 --version`
 - **Docker & Docker Compose** - Required for running search engine containers
   - Check Docker: `docker --version`
   - Check Docker Compose: `docker compose version`
@@ -147,7 +147,7 @@ Before running tests, validate your environment:
 
 **Check Python Environment:**
 ```bash
-python --version  # Should be 3.9+
+python --version  # Should be 3.10+
 which python       # Should point to venv Python
 ```
 
@@ -175,9 +175,9 @@ pytest -k "sandbox" tests/notebooks/test_notebooks.py -v
 
 **Issue: Python version too old**
 ```bash
-# Error: "requires-python = '>=3.9'"
-# Solution: Install Python 3.9+ and recreate venv
-python3.9 -m venv venv
+# Error: "requires-python = '>=3.10'"
+# Solution: Install Python 3.10+ and recreate venv
+python3.10 -m venv venv
 ```
 
 **Issue: Docker not running**
