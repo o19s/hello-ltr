@@ -445,7 +445,7 @@ client = create_opensearch_client()  # Uses OPENSEARCH_PORT env var or default 9
 
 1. **Search Engines** (via HTTP APIs):
    - Elasticsearch 7.16.2
-   - OpenSearch 2.2.0
+   - OpenSearch 3.10.0
    - Solr (via pysolr)
 
 2. **ML Libraries**:

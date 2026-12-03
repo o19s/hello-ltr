@@ -233,7 +233,6 @@ For CI/CD environments (GitHub Actions, Jenkins, etc.):
 
 **Required Environment Variables:**
 ```bash
-AUTO_CLEANUP_CONFLICTS=true      # Auto-cleanup without prompts
 SERVICE_WAIT_TIMEOUT=600         # Longer timeout for CI
 NOTEBOOK_TIMEOUT_MINUTES=10      # Extended per-cell timeout for CI (default: 5 minutes)
 ```
@@ -1026,7 +1025,6 @@ blame the notebook.
 - `OPENSEARCH_DASHBOARDS_PORT`: Test port for OpenSearch Dashboards (default: 15602)
 
 ### Docker Settings
-- `AUTO_CLEANUP_CONFLICTS`: Auto-cleanup conflicting containers (default: false)
 - `SERVICE_WAIT_TIMEOUT`: Service startup timeout in seconds (default: 300)
 
 ### Test Environment Validation
@@ -1142,24 +1140,19 @@ This section covers common issues and their solutions.
 
 **Solutions:**
 
-1. **Automatic cleanup** (test.sh handles this):
-   ```bash
-   AUTO_CLEANUP_CONFLICTS=true ./tests/test.sh
-   ```
-
-2. **Use different ports**:
+1. **Use different ports**:
    ```bash
    SOLR_PORT=28983 ELASTICSEARCH_PORT=29200 OPENSEARCH_PORT=29201 ./tests/test.sh
    ```
 
-3. **Manually stop conflicting containers**:
+2. **Manually stop conflicting containers**:
    ```bash
    docker ps | grep solr
    docker stop <container-id>
    docker rm <container-id>
    ```
 
-4. **Find and stop processes using ports**:
+3. **Find and stop processes using ports**:
    ```bash
    # Linux/Mac
    lsof -i :18983
