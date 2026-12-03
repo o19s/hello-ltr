@@ -42,7 +42,7 @@ dependencies = [
     "nbstripout>=0.6.0",
     "notebook>=7.5.1",  # Updated from >=7.0.0 - safe minor update
     "numpy>=1.24.0,<2.0.0",
-    "opensearch-py==2.2.0",
+    "opensearch-py==3.0.0",
     "pandas>=2.0.3",
     "pandocfilters>=1.5.1",  # Updated from 1.5.0 - safe patch update
     "parso>=0.8.5",  # Updated from 0.8.3 - safe patch update
@@ -60,7 +60,7 @@ dependencies = [
     "pytz>=2024.1",  # Updated from 2021.3 - timezone data updates
     "pyzmq==25.1.1",
     "qtconsole>=5.7.0",  # Updated from 5.2.2 - safe minor update
-    "requests>=2.31.0",
+    "requests>=2.32.0",
     "scikit-learn>=1.3.2",
     "scipy>=1.11.0",
     "Send2Trash>=1.8.3",  # Updated from 1.8.0 - safe patch update
@@ -71,7 +71,7 @@ dependencies = [
     "tornado>=6.4.1",  # Updated from 6.2 - automatically updated to 6.5.4 for compatibility
     "tqdm==4.62.3",
     "traitlets==5.9.0",
-    "urllib3==1.26.18",  # Latest 1.x with security fixes. elastic-transport supports 2.x, so this pin is no longer forced by the ES client; left at 1.x as a separate upgrade
+    "urllib3==1.26.20",  # Latest 1.x; opensearch-py 3.0 needs >=1.26.19. elastic-transport supports 2.x, so this pin is no longer forced by the ES client; left at 1.x as a separate upgrade
     "wcwidth==0.2.5",
     "webencodings==0.5.1",
     "xgboost==1.7.6",
