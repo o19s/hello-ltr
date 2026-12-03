@@ -313,9 +313,6 @@ pytest -m solr tests/notebooks/test_notebooks.py
 # Run only Docker tests (run sequentially by default)
 pytest -m docker tests/notebooks/test_notebooks.py
 
-# Run only setup notebooks
-pytest -m setup tests/notebooks/test_notebooks.py
-
 # Skip slow tests (recommended for development)
 pytest -m "not slow" tests/notebooks/test_notebooks.py
 
@@ -1729,11 +1726,11 @@ pytest --durations=10 tests/notebooks/test_notebooks.py
 
 ### Managing Slow Tests
 
-Slow tests are automatically identified and marked based on:
-- **Pattern matching**: Notebooks matching known slow patterns (netfix, bayesian-optimization, bigger bot, lambda-mart, feature_search, evaluation)
-- **Execution history**: Tests that took > 60 seconds in previous runs (tracked in pytest cache)
+Slow tests are automatically marked based on **pattern matching**: notebooks matching
+the known slow patterns in `SLOW_PATTERNS` (`tests/test_config.py`): netfix,
+bayesian-optimization, bigger bot, lambda-mart, feature_search, evaluation.
 
-Slow tests are automatically reordered to run **after** fast tests, providing quicker feedback during development.
+Tests that don't need Docker run first, fast before slow; Docker tests run last.
 
 **Skip slow tests during development:**
 ```bash
@@ -1755,8 +1752,6 @@ pytest --collect-only -m slow tests/notebooks/test_notebooks.py
 # See slowest tests by execution time
 pytest --durations=10 tests/notebooks/test_notebooks.py
 ```
-
-**Note**: After running tests, execution times are cached. Tests that exceed 60 seconds will be automatically marked as slow in future runs.
 
 ## Test Results
 

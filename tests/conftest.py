@@ -13,18 +13,14 @@ in tests/fixtures/ for better organization and maintainability.
 
 import pytest
 
-# Import pytest hooks from fixtures module
-# This ensures hooks are registered with pytest
-# Pytest automatically discovers hooks (functions starting with pytest_)
-# in imported modules, so we just need to import the module
-# The import appears unused but is required for pytest hook discovery
-from tests.fixtures import (
-    pytest_hooks,  # noqa: F401  # pyright: ignore[reportUnusedImport]
-)
-
 # Import container fixture management
 from tests.fixtures.container_fixtures import _manage_container_fixture
 from tests.port_management import get_engine_port_config
+
+# Register the hooks in tests/fixtures/pytest_hooks.py as a plugin.
+# Importing the module is not enough: pytest only picks up pytest_* hooks
+# defined in conftest.py itself or in modules listed in pytest_plugins.
+pytest_plugins = ["tests.fixtures.pytest_hooks"]
 
 
 @pytest.fixture
