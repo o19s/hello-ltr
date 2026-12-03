@@ -31,7 +31,6 @@ and uses client factory functions for dependency injection.
 
 import os
 import time
-from typing import Optional
 
 from ltr.logger import get_logger
 from tests.port_management import get_port
@@ -239,7 +238,7 @@ def patch_requests_for_test_ports():
 
 def _patch_reset_ltr_for_client(
     module_name: str, client_class_name: str, result_key: str, extra_delay: float
-) -> Optional[bool]:
+) -> bool | None:
     """
     Helper function to patch reset_ltr method for a specific client.
 
@@ -308,7 +307,7 @@ def patch_reset_ltr_timing():
         dict[str, Optional[bool]]: Dictionary with keys 'elasticsearch' and 'opensearch' indicating
               whether patching succeeded for each client (True/False/None if not attempted)
     """
-    result: dict[str, Optional[bool]] = {"elasticsearch": None, "opensearch": None}
+    result: dict[str, bool | None] = {"elasticsearch": None, "opensearch": None}
 
     # Check if we should apply timing patches
     extra_delay = float(os.environ.get("TEST_RESET_LTR_DELAY", "0.3"))

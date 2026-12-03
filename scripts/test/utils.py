@@ -6,15 +6,15 @@ import re
 import subprocess
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 from scripts.test.constants import DEFAULT_TIMEOUT, SLOW_PATTERNS  # pyright: ignore[reportMissingImports]
 
 
 def get_test_name(
     notebook_path: str,
-    notebook_type: Optional[str] = None,
-    engine: Optional[str] = None,
+    notebook_type: str | None = None,
+    engine: str | None = None,
 ) -> str:
     """Convert notebook path to pytest test name format.
 
@@ -244,9 +244,8 @@ def _run_with_streaming(
     Returns:
         Dictionary with test results
     """
-    from typing import Union
 
-    process: Union[subprocess.Popen[str], None] = None
+    process: subprocess.Popen[str] | None = None
     output_lines: list[str] = []
 
     try:
@@ -357,11 +356,11 @@ def _run_with_streaming(
 def run_notebook_test(
     notebook_path: str,
     timeout: int = DEFAULT_TIMEOUT,
-    env: Optional[dict[str, str]] = None,
+    env: dict[str, str] | None = None,
     capture_output: bool = True,
     stream_output: bool = False,
-    use_worker_containers: Optional[bool] = None,
-    pytest_args: Optional[list[str]] = None,
+    use_worker_containers: bool | None = None,
+    pytest_args: list[str] | None = None,
     add_test_run_markers: bool = True,
 ) -> dict[str, Any]:
     """Run a single notebook test and return results.
@@ -503,7 +502,7 @@ def print_test_summary(
     results: list[dict[str, Any]],
     passed_tests: list[str],
     failed_tests: list[str],
-    timeout_tests: Optional[list[str]] = None,
+    timeout_tests: list[str] | None = None,
 ) -> None:
     """Print a formatted test summary.
 
@@ -549,7 +548,7 @@ def print_test_summary(
 def save_test_results(
     results: list[dict[str, Any]],
     filename: str,
-    metadata: Optional[dict[str, Any]] = None,
+    metadata: dict[str, Any] | None = None,
 ) -> Path:
     """Save test results to JSON file.
 

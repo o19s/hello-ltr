@@ -2,7 +2,7 @@
 
 import time
 from collections.abc import Callable
-from typing import Optional, TypeVar
+from typing import TypeVar
 
 from ltr.exceptions import QueryError
 from ltr.logger import get_logger
@@ -18,7 +18,7 @@ def retry_on_connection_error(
     max_retries: int = 5,
     initial_delay: float = 0.5,
     backoff_multiplier: float = 1.5,
-    is_connection_error: Optional[Callable[[Exception], bool]] = None,
+    is_connection_error: Callable[[Exception], bool] | None = None,
 ) -> T:
     """
     Retry a function call on connection errors with exponential backoff.
@@ -286,7 +286,7 @@ def is_model_timing_error(exception: Exception) -> bool:
 
 
 def check_feature_set_error_in_response(
-    resp: JSONDict, error_reason: Optional[str] = None
+    resp: JSONDict, error_reason: str | None = None
 ) -> bool:
     """
     Check if a response contains a feature set timing error.
@@ -356,7 +356,7 @@ def retry_feature_set_query(
         QueryError: If the query fails after all retries or encounters a non-retryable error.
     """
     retry_delay = initial_delay
-    resp: Optional[JSONDict] = None
+    resp: JSONDict | None = None
 
     for attempt in range(max_retries):
         try:
@@ -454,7 +454,7 @@ def retry_model_query(
     from ltr.exceptions import ModelError
 
     retry_delay = initial_delay
-    resp: Optional[JSONDict] = None
+    resp: JSONDict | None = None
 
     for attempt in range(max_retries):
         try:

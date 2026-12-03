@@ -8,8 +8,8 @@ across Solr, OpenSearch, and Elastic client test files.
 from __future__ import annotations
 
 import os
+from collections.abc import Callable
 from contextlib import contextmanager
-from typing import Callable, Union
 from unittest.mock import Mock, mock_open, patch
 
 import pytest
@@ -24,7 +24,7 @@ from tests.client_factory import (
 )
 
 # Type alias for client classes
-ClientClass = type[Union[SolrClient, OpenSearchClient, ElasticClient]]
+ClientClass = type[SolrClient | OpenSearchClient | ElasticClient]
 
 
 def _get_client_factory(

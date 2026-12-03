@@ -38,7 +38,7 @@ import inspect
 import os
 import re
 from contextlib import suppress
-from typing import Any, Optional
+from typing import Any
 
 import nbformat
 from nbconvert.preprocessors import CellExecutionError, ExecutePreprocessor
@@ -56,7 +56,7 @@ def hours(hours):
     return hours * 60 * 60
 
 
-def safe_kcv_folds(requested_folds: int, max_queries: int) -> Optional[int]:
+def safe_kcv_folds(requested_folds: int, max_queries: int) -> int | None:
     """Clamp cross-validation folds to a value RankLib can actually train on.
 
     RankLib cannot build k folds from fewer than k queries, and it fails in the
@@ -310,7 +310,7 @@ class NotebookDependencyValidator:
         client_instance: Optional client instance for validation checks
     """
 
-    def __init__(self, notebook_path: Optional[str] = None):
+    def __init__(self, notebook_path: str | None = None):
         """Initialize dependency validator with empty operation tracking.
 
         Args:
@@ -443,11 +443,13 @@ class NotebookDependencyValidator:
             models = re.findall(model_pattern, cell_source)
             for idx in indices:
                 dependencies.append({"dependency": "index", "target": idx})
-            for idx, fs in zip(indices[: len(feature_sets)], feature_sets):
+            for idx, fs in zip(
+                indices[: len(feature_sets)], feature_sets, strict=False
+            ):
                 dependencies.append(
                     {"dependency": "feature_set", "target": f"{idx}:{fs}"}
                 )
-            for idx, model in zip(indices[: len(models)], models):
+            for idx, model in zip(indices[: len(models)], models, strict=False):
                 dependencies.append({"dependency": "model", "target": f"{idx}:{model}"})
 
         return dependencies
@@ -470,7 +472,7 @@ class NotebookDependencyValidator:
 
     def validate_operation_succeeded(
         self, operation: str, target: str, cell_index: int
-    ) -> tuple[bool, Optional[str]]:
+    ) -> tuple[bool, str | None]:
         """Validate that a critical operation succeeded.
 
         Args:
@@ -534,7 +536,7 @@ class NotebookDependencyValidator:
 
     def check_prerequisites(
         self, dependencies: list[dict[str, str]], cell_index: int
-    ) -> tuple[bool, Optional[str]]:
+    ) -> tuple[bool, str | None]:
         """Check if prerequisites for a cell are met.
 
         Args:

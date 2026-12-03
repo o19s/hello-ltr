@@ -7,7 +7,7 @@ readability, maintainability, and consistency across the codebase.
 from __future__ import annotations
 
 from collections.abc import Callable, Hashable, Iterable
-from typing import Any, Union
+from typing import Any
 
 # JSON-like dictionary structures
 """Dictionary representing JSON-like data structures."""
@@ -37,7 +37,7 @@ DocSourceIterable = Iterable[JSONDict]
 DocSourceCallable = Callable[[], DocSourceIterable]
 
 """Union type for document sources (string path, iterable, or callable)."""
-DocSource = Union[str, DocSourceIterable, DocSourceCallable]
+DocSource = str | DocSourceIterable | DocSourceCallable
 
 # Feature and model related types
 """Feature mapping dictionary."""
@@ -47,7 +47,7 @@ FeatureMapping = dict[str, Any]
 FeatureList = list[JSONDict]
 
 """Union type for feature configurations (list or dict format)."""
-FeatureConfig = Union[FeatureList, JSONDict]
+FeatureConfig = FeatureList | JSONDict
 
 """Model payload dictionary."""
 ModelPayload = dict[str, Any]
@@ -64,7 +64,7 @@ QueryKeywordMap = dict[int, tuple[str, int]]
 
 # Click model session types
 """Document tuple: (doc_id, click) or (doc_id, click, conversion)."""
-DocTuple = Union[tuple[Hashable, bool], tuple[Hashable, bool, Any]]
+DocTuple = tuple[Hashable, bool] | tuple[Hashable, bool, Any]
 
 """List of document tuples."""
 DocTupleList = list[DocTuple]

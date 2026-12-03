@@ -9,7 +9,6 @@ import argparse
 import ast
 import sys
 from pathlib import Path
-from typing import Optional
 
 
 class DocstringChecker(ast.NodeVisitor):
@@ -23,7 +22,7 @@ class DocstringChecker(ast.NodeVisitor):
         """
         self.filename = filename
         self.undocumented: list[tuple[str, str, int]] = []  # (type, name, line)
-        self.current_class: Optional[str] = None
+        self.current_class: str | None = None
 
     def visit_FunctionDef(self, node: ast.FunctionDef) -> None:  # noqa: N802
         """Visit a function definition.
@@ -127,8 +126,8 @@ def check_file(filepath: Path) -> list[tuple[str, str, int]]:
 
 def find_python_files(
     root: Path,
-    exclude_dirs: Optional[set[str]] = None,
-    exclude_patterns: Optional[set[str]] = None,
+    exclude_dirs: set[str] | None = None,
+    exclude_patterns: set[str] | None = None,
 ) -> list[Path]:
     """Find all Python files in the directory tree.
 

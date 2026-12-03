@@ -8,7 +8,6 @@ import subprocess
 import sys
 from datetime import datetime
 from pathlib import Path
-from typing import Union
 
 # Set up path first, then import from _setup
 _project_root = Path(__file__).parent.parent.parent
@@ -91,7 +90,7 @@ def run_test(notebook_path, notebook_type, engine):
         "0",  # Disable parallel execution for individual test runs
     ]
 
-    process: Union[subprocess.Popen[str], None] = None
+    process: subprocess.Popen[str] | None = None
     output_lines: list[str] = []
     try:
         # Use Popen to stream output in real-time while capturing it
